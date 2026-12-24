@@ -1,0 +1,1204 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 25%, rgba(76, 65, 125, 0.35), transparent 48%),
+        radial-gradient(ellipse at 85% 75%, rgba(145, 78, 112, 0.25), transparent 48%),
+        linear-gradient(145deg, #101426, #171B2B 50%, #21182D);
+
+    color: #F3E9DC;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+#starfield {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+#universe {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 100px 20px;
+    pointer-events: none;
+}
+
+h1 {
+    color: #C98F9F;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #F3E9DC;
+    font-size: 1rem;
+}
+
+/* Constellation message panel */
+
+#constellation-message {
+    position: fixed;
+    z-index: 2;
+    left: 50%;
+    bottom: 45px;
+    transform: translateX(-50%);
+
+    width: 85%;
+    max-width: 340px;
+
+    padding: 22px;
+    text-align: center;
+
+    background: rgba(35, 39, 58, 0.95);
+    border: 1px solid #C98F9F;
+    border-radius: 15px;
+
+    box-shadow: 0 0 25px rgba(201, 143, 159, 0.2);
+
+    animation: message-appear 0.4s ease-out;
+}
+
+#constellation-message h2 {
+    color: #E8BFC8;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+#constellation-message p {
+    color: #F3E9DC;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#constellation-message button {
+    background: transparent;
+    border: 1px solid #C98F9F;
+    color: #E8BFC8;
+
+    padding: 8px 20px;
+    border-radius: 20px;
+
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+}
+
+#constellation-message button:active {
+    background: rgba(201, 143, 159, 0.2);
+}
+
+/* Hide the message until a star is selected */
+
+.hidden {
+    display: none;
+}
+
+/* Message entrance animation */
+
+@keyframes message-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&display=swap');
+
+#landing-page {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+
+    background: #F1DDE0;
+    color: #805866;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    text-align: center;
+}
+
+.pixel-scene {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.pixel-tree {
+    width: 145px;
+}
+
+.pixel-telescope {
+    width: 105px;
+}
+/* Festive pixel Christmas tree */
+
+.pixel-tree {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-bottom: 35px;
+    filter: drop-shadow(3px 4px 0 rgba(100, 65, 75, 0.12));
+}
+
+.tree-star {
+    width: 9px;
+    height: 9px;
+    background: #E7B75F;
+    margin-bottom: 5px;
+
+    box-shadow:
+        0 -7px #E7B75F,
+        0 7px #E7B75F,
+        -7px 0 #E7B75F,
+        7px 0 #E7B75F;
+}
+
+.tree-row {
+    height: 23px;
+    background-color: #39734B;
+    image-rendering: pixelated;
+    position: relative;
+}
+
+.row-1 { width: 35px; }
+.row-2 { width: 65px; }
+.row-3 { width: 95px; }
+.row-4 { width: 125px; }
+.row-5 { width: 145px; }
+
+/* Pixel ornaments */
+
+.row-1 {
+    background:
+        linear-gradient(#E8BFC8 0 0) 8px 9px / 6px 6px no-repeat,
+        #39734B;
+}
+
+.row-2 {
+    background:
+        linear-gradient(#E8BFC8 0 0) 12px 7px / 7px 7px no-repeat,
+        linear-gradient(#E7B75F 0 0) 43px 12px / 7px 7px no-repeat,
+        #39734B;
+}
+
+.row-3 {
+    background:
+        linear-gradient(#E7B75F 0 0) 17px 8px / 7px 7px no-repeat,
+        linear-gradient(#E8BFC8 0 0) 45px 12px / 7px 7px no-repeat,
+        linear-gradient(#D98B78 0 0) 73px 6px / 7px 7px no-repeat,
+        #39734B;
+}
+
+.row-4 {
+    background:
+        linear-gradient(#E8BFC8 0 0) 20px 7px / 7px 7px no-repeat,
+        linear-gradient(#E7B75F 0 0) 55px 12px / 7px 7px no-repeat,
+        linear-gradient(#D98B78 0 0) 91px 6px / 7px 7px no-repeat,
+        #39734B;
+}
+
+.row-5 {
+    background:
+        linear-gradient(#E7B75F 0 0) 18px 7px / 7px 7px no-repeat,
+        linear-gradient(#E8BFC8 0 0) 52px 12px / 7px 7px no-repeat,
+        linear-gradient(#D98B78 0 0) 88px 6px / 7px 7px no-repeat,
+        linear-gradient(#E8BFC8 0 0) 120px 12px / 7px 7px no-repeat,
+        #39734B;
+}
+
+.tree-trunk {
+    width: 30px;
+    height: 25px;
+    background: #A66D4F;
+}
+
+.tree-gifts {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    align-items: end;
+    gap: 5px;
+}
+
+.gift {
+    position: relative;
+    width: 23px;
+    height: 21px;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: #F3E9DC;
+}
+
+.gift-pink {
+    background: #C98F9F;
+    height: 19px;
+}
+
+.gift-gold {
+    background: #C99B62;
+    height: 25px;
+}
+
+.gift-rose {
+    background: #D98B78;
+    height: 17px;
+}
+
+/* Telescope */
+/* Pixel observatory telescope */
+
+.pixel-telescope {
+    position: relative;
+    width: 125px;
+    height: 155px;
+    flex-shrink: 0;
+}
+
+/* Main telescope barrel */
+
+.telescope-body {
+    position: absolute;
+    width: 82px;
+    height: 25px;
+
+    top: 27px;
+    left: 17px;
+
+    background: #C99B62;
+    border: 5px solid #805866;
+
+    transform: rotate(-35deg);
+    image-rendering: pixelated;
+}
+
+/* Brass barrel bands */
+
+.scope-band {
+    position: absolute;
+    top: -1px;
+    width: 7px;
+    height: 17px;
+    background: #F3D49B;
+}
+
+.band-front {
+    right: 10px;
+}
+
+.band-back {
+    left: 12px;
+}
+
+/* Barrel highlight */
+
+.scope-highlight {
+    position: absolute;
+    width: 28px;
+    height: 4px;
+    top: 3px;
+    left: 25px;
+    background: #F3D49B;
+}
+
+/* Front lens housing */
+
+.telescope-lens {
+    position: absolute;
+    width: 20px;
+    height: 34px;
+
+    top: -5px;
+    left: 89px;
+
+    background: #805866;
+    border: 4px solid #C99B62;
+
+    transform: rotate(-35deg);
+}
+
+.lens-glass {
+    position: absolute;
+    inset: 4px;
+    background: #9CBBC5;
+}
+
+/* Eyepiece */
+
+.telescope-eyepiece {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+
+    top: 58px;
+    left: 8px;
+
+    background: #805866;
+    border: 3px solid #C99B62;
+
+    transform: rotate(-35deg);
+}
+
+/* Focusing knob */
+
+.focus-knob {
+    position: absolute;
+    width: 13px;
+    height: 29px;
+
+    top: 50.6px;
+    left: 54.5px;
+
+    background: #C99B62;
+    border: 3px solid #805866;
+}
+
+/* Tripod mounting joint */
+
+.mount-joint {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+
+    top: 76px;
+    left: 52px;
+
+    background: #C99B62;
+    border: 4px solid #805866;
+    z-index: 2;
+}
+
+/* Three-legged tripod */
+
+.telescope-tripod {
+    position: absolute;
+    top: 87px;
+    left: 57px;
+
+    width: 9px;
+    height: 60px;
+}
+
+.tripod-leg {
+    position: absolute;
+    top: 0;
+
+    width: 7px;
+    height: 57px;
+
+    background: #805866;
+    transform-origin: top center;
+}
+
+.tripod-leg.left {
+    transform: rotate(30deg);
+}
+
+.tripod-leg.center {
+    transform: rotate(0deg);
+}
+
+.tripod-leg.right {
+    transform: rotate(-30deg);
+}
+
+
+
+
+#landing-page h1 {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+
+    color: #805866;
+    margin-bottom: 28px;
+}
+
+#enter-universe {
+    background: #805866;
+    color: #F1DDE0;
+
+    border: 3px solid #805866;
+    padding: 15px 20px;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+
+    box-shadow: 4px 4px 0 #C99B62;
+}
+
+#enter-universe:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #C99B62;
+}
+
+#landing-page.hidden {
+    display: none;
+}
+
+#landing-page {
+    transition:
+        transform 5.2s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 1.5s ease;
+}
+
+#landing-page.leaving {
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+}
+/* Vintage Christmas letter border */
+
+#landing-page {
+    border: 8px solid #C99B62;
+    outline: 2px solid #805866;
+    outline-offset: -14px;
+}
+
+#landing-page::before {
+    content: "";
+    position: absolute;
+    inset: 17px;
+
+    border: 1px solid rgba(128, 88, 102, 0.55);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Decorative corner ornaments */
+
+#landing-page::after {
+    content: "✦";
+    position: absolute;
+    inset: 25px;
+
+    color: #B88755;
+    font-size: 20px;
+
+    pointer-events: none;
+    z-index: 2;
+
+    text-shadow:
+        0 0 0 #B88755;
+}
+/* Desktop and laptop border */
+
+@media (min-width: 768px) {
+    #landing-page {
+        border: 14px solid #C99B62;
+        outline: 3px solid #805866;
+        outline-offset: -22px;
+    }
+
+    #landing-page::before {
+        inset: 30px;
+        border: 2px solid rgba(128, 88, 102, 0.75);
+    }
+}
+
+
+/* Pixel-art message popup */
+#constellation-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(82%, 340px);
+    padding: 24px 20px;
+
+    background: #F3E9DC;
+    color: #805866;
+
+    border: 4px solid #805866;
+    border-radius: 0;
+
+    box-shadow:
+        6px 6px 0 #C98F9F,
+        10px 10px 0 rgba(23, 27, 43, 0.25);
+
+    text-align: center;
+    z-index: 10;
+}
+
+/* Pixel-style heading */
+#message-title {
+    font-family: monospace;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #A65F78;
+    margin-bottom: 16px;
+}
+
+/* Message text */
+#message-description {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* Pixel-style close button */
+#close-message {
+    font-family: monospace;
+    font-size: 12px;
+    padding: 10px 16px;
+
+    background: #C98F9F;
+    color: #FFF8F0;
+
+    border: 3px solid #805866;
+    border-radius: 0;
+
+    box-shadow: 3px 3px 0 #805866;
+    cursor: pointer;
+}
+
+#close-message:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* Popup entrance animation */
+#constellation-message.popup-open {
+    animation: pixelBounce 0.55s both;
+}
+
+@keyframes pixelBounce {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    80% {
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+#constellation-message {
+    visibility: visible;
+    color: #805866;
+}
+
+#constellation-message h2,
+#constellation-message p {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    color: #805866;
+}
+
+#message-title {
+    color: #A65F78;
+}
+
+#message-description {
+    color: #805866;
+}
+
+/* =================================
+   LAPTOP AND DESKTOP RESPONSIVENESS
+================================= */
+
+@media (min-width: 768px) {
+
+    /* Main heading and subtitle */
+
+    #universe {
+        padding: clamp(45px, 8vh, 85px) 30px 20px;
+    }
+
+    #universe h1 {
+        font-size: clamp(2.5rem, 3.5vw, 3.4rem);
+        margin-bottom: 12px;
+    }
+
+    #universe p {
+        font-size: 1.15rem;
+    }
+
+    /* Message popup */
+
+    #constellation-message {
+        width: min(38vw, 440px);
+        max-width: 440px;
+        padding: 30px 32px;
+
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    #message-title {
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    #message-description {
+        font-size: 17px;
+        line-height: 1.8;
+        margin-bottom: 24px;
+    }
+
+    #close-message {
+        font-size: 13px;
+        padding: 12px 22px;
+    }
+}
+
+/* Smaller laptop screens */
+
+@media (min-width: 768px) and (max-height: 650px) {
+
+    #universe {
+        padding-top: 30px;
+    }
+
+    #universe h1 {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+    }
+
+    #universe p {
+        font-size: 1rem;
+    }
+
+    #constellation-message {
+        max-height: 75vh;
+        padding: 20px 26px;
+    }
+}
+
+/* Pixel decorations inside message bubbles */
+
+#constellation-message {
+    padding-top: 42px;
+}
+
+/* Pixel tulips along the top edge */
+
+.message-tulips {
+    position: absolute;
+    top: -30px;
+    left: 18px;
+
+    display: flex;
+    align-items: end;
+    gap: 0;
+
+    z-index: 3;
+}
+
+.pixel-tulip {
+    width: 39px;
+    height: 58px;
+
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+}
+
+.tulip-back {
+    width: 34px;
+    height: 50px;
+    transform: rotate(-12deg);
+    margin-right: -9px;
+}
+
+.tulip-front {
+    transform: rotate(7deg);
+}
+
+/* Larger oranges protruding from bottom-right */
+
+.message-oranges {
+    position: absolute;
+    bottom: -23px;
+    right: -17px;
+
+    display: flex;
+    align-items: end;
+
+    z-index: 3;
+}
+
+.pixel-orange {
+    width: 53px;
+    height: 53px;
+
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+
+    filter: drop-shadow(2px 3px 0 rgba(128, 88, 102, 0.2));
+}
+
+.orange-second {
+    width: 46px;
+    height: 46px;
+
+    margin-left: -17px;
+    transform: translateY(8px);
+}
+
+/* Leave room for decorations */
+
+#constellation-message {
+    padding-top: 48px;
+    padding-bottom: 45px;
+}
+/* =================================
+   FINAL LETTER PAGE
+================================= */
+
+#letter-page {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 20px;
+
+    background: #F1DDE0;
+    color: #805866;
+
+    text-align: center;
+
+    border: 8px solid #C99B62;
+    outline: 2px solid #805866;
+    outline-offset: -14px;
+}
+
+#letter-page.hidden {
+    display: none;
+}
+
+#letter-page h1 {
+    font-family: 'Pixelify Sans', monospace;
+    color: #805866;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.letter-subtitle {
+    color: #805866;
+    font-family: Georgia, serif;
+    margin-bottom: 35px;
+}
+
+/* Envelope stage */
+
+.envelope-stage {
+    position: relative;
+
+    width: 290px;
+    height: 240px;
+
+    display: flex;
+    justify-content: center;
+    align-items: end;
+
+    perspective: 900px;
+}
+
+/* Letter paper */
+
+.letter-paper {
+    position: absolute;
+    bottom: 15px;
+
+    width: 260px;
+    height: 310px;
+
+    padding: 24px 20px;
+
+    background: #FFF8EF;
+    border: 2px solid #C99B62;
+
+    color: #805866;
+
+    z-index: 1;
+
+    transform: translateY(75px);
+    opacity: 0;
+
+    overflow-y: auto;
+
+    transition:
+        transform 2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.9s ease;
+}
+
+.letter-content {
+    text-align: left;
+    font-family: Georgia, serif;
+}
+
+.letter-content h2 {
+    font-size: 19px;
+    color: #A65F78;
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    color: #805866;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.letter-signature {
+    margin-top: 25px;
+}
+
+/* Envelope body */
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+
+    width: 280px;
+    height: 175px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 2;
+    padding: 0;
+}
+
+/* Envelope base */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #D99BAA;
+    border: 3px solid #805866;
+}
+
+/* Envelope front */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: #E8BFC8;
+
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-bottom: 3px solid #805866;
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: #C98F9F;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+
+    z-index: 3;
+}
+
+/* Heart seal */
+
+.envelope-seal {
+    position: absolute;
+
+    left: 50%;
+    top: 65%;
+
+    transform: translate(-50%, -50%);
+
+    color: #FFF8EF;
+    font-size: 25px;
+
+    z-index: 4;
+}
+
+/* Opening animation */
+
+.envelope-stage.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-stage.opened .envelope-seal {
+    opacity: 0;
+}
+
+.envelope-stage.opened .letter-paper {
+    transform: translateY(-145px);
+    opacity: 1;
+    z-index: 5;
+}
+
+.envelope-stage.opened .envelope {
+    pointer-events: none;
+}
+
+/* Instruction */
+
+#envelope-instruction {
+    margin-top: 25px;
+
+    color: #805866;
+    font-family: Georgia, serif;
+    font-size: 14px;
+
+    transition: opacity 0.4s ease;
+}
+
+.envelope-stage.opened ~ #envelope-instruction {
+    opacity: 0;
+}
+
+/* Navigation button */
+
+#open-letter-page {
+    display: block;
+    pointer-events: auto;
+
+    margin: 30px auto 0;
+
+    padding: 12px 18px;
+
+    background: #C98F9F;
+    color: #FFF8EF;
+
+    border: 3px solid #805866;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+
+    box-shadow: 4px 4px 0 #805866;
+
+    cursor: pointer;
+}
+
+#open-letter-page:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #805866;
+}
+
+/* Page entrance */
+
+#letter-page.visible {
+    animation: letterPageAppear 2s ease both;
+}
+
+@keyframes letterPageAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 380px) {
+
+    .envelope-stage {
+        transform: scale(0.9);
+    }
+
+    #letter-page h1 {
+        font-size: 1.6rem;
+    }
+
+    .letter-paper {
+        width: 245px;
+    }
+}
+@media (max-width: 600px) {
+
+    #landing-page {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        min-height: 100dvh;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        padding: 0 20px 60px;
+    }
+
+    .pixel-scene {
+        margin-top: max(70px, 12vh);
+        margin-bottom: 35px;
+        flex-shrink: 0;
+    }
+
+    #landing-page h1 {
+        margin-bottom: 28px;
+        flex-shrink: 0;
+    }
+
+    #enter-universe {
+        position: static;
+        transform: none;
+
+        display: block;
+        margin: 0 auto 30px;
+
+        flex-shrink: 0;
+    }
+}
+/* RESPONSIVE LETTER PAPER */
+
+/* Keep the paper centered above the envelope */
+.letter-paper {
+    left: 50%;
+    transform: translate(-50%, 75px);
+}
+
+/* Preserve the original opening animation */
+.envelope-stage.opened .letter-paper {
+    transform: translate(-50%, -145px);
+}
+
+/* Tablets and larger devices */
+@media (min-width: 768px) {
+
+    #letter-page {
+        justify-content: flex-start;
+        overflow-y: auto;
+        padding-top: 35px;
+        padding-bottom: 50px;
+    }
+
+    .envelope-stage {
+        width: 290px;
+        height: clamp(480px, 65vh, 560px);
+        flex-shrink: 0;
+        margin-top: 10px;
+    }
+
+    .letter-paper {
+        width: clamp(300px, 34vw, 420px);
+        height: clamp(350px, 42vw, 500px);
+        padding: clamp(28px, 3vw, 45px);
+    }
+
+    .envelope-stage.opened .letter-paper {
+        transform: translate(-50%, -15px);
+    }
+
+    .letter-content h2 {
+        font-size: clamp(21px, 2vw, 27px);
+    }
+
+    .letter-content p {
+        font-size: clamp(15px, 1.35vw, 18px);
+        line-height: 1.9;
+        margin-bottom: 20px;
+    }
+}
+/* Back to constellation button */
+
+#back-to-constellation {
+    margin-top: 18px;
+    padding: 12px 18px;
+
+    background: #805866;
+    color: #F1DDE0;
+
+    border: 3px solid #C99B62;
+    box-shadow: 4px 4px 0 #C99B62;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease;
+}
+
+/* Reveal after opening the envelope */
+
+.envelope-stage.opened ~ #back-to-constellation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#back-to-constellation:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #C99B62;
+}

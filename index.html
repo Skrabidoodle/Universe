@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Her Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<section id="landing-page">
+
+    <div class="pixel-scene">
+
+        <!-- Christmas tree -->
+        <div class="pixel-tree">
+            <div class="tree-star"></div>
+
+            <div class="tree-row row-1"></div>
+            <div class="tree-row row-2"></div>
+            <div class="tree-row row-3"></div>
+            <div class="tree-row row-4"></div>
+            <div class="tree-row row-5"></div>
+
+            <div class="tree-trunk"></div>
+
+            <div class="tree-gifts">
+                <div class="gift gift-pink"></div>
+                <div class="gift gift-gold"></div>
+                <div class="gift gift-rose"></div>
+            </div>
+        </div>
+
+        <!-- Telescope -->
+        <div class="pixel-telescope">
+
+    <div class="telescope-body">
+        <div class="scope-band band-front"></div>
+        <div class="scope-band band-back"></div>
+        <div class="scope-highlight"></div>
+    </div>
+
+    <div class="telescope-lens">
+        <div class="lens-glass"></div>
+    </div>
+
+    <div class="telescope-eyepiece"></div>
+
+    <div class="focus-knob"></div>
+    <div class="mount-joint"></div>
+
+    <div class="telescope-tripod">
+        <div class="tripod-leg left"></div>
+        <div class="tripod-leg center"></div>
+        <div class="tripod-leg right"></div>
+    </div>
+
+        </div>
+
+    </div>
+
+    <h1>Merry Christmas Diane!</h1>
+
+    <button id="enter-universe">
+        Click Me!!! ^^
+    </button>
+
+</section>
+    <canvas id="starfield"></canvas>
+
+    <main id="universe">
+    <h1>Merry Christmas Diane!</h1>
+    <p>A little universe i made, hope you like it.</p>
+    <t>Click one of the glowing stars!</t>
+
+    <button id="open-letter-page">
+        One Last Thing...
+    </button>
+    </main>
+
+    <div
+        id="constellation-message"
+        class="hidden"
+        role="dialog"
+        aria-labelledby="message-title"
+    >
+  
+<!-- Pixel-art decorations -->
+
+<div class="message-tulips" aria-hidden="true">
+
+    <!-- Back tulip -->
+    <svg viewBox="0 0 32 48" class="pixel-tulip tulip-back">
+        <rect x="13" y="3" width="6" height="5" fill="#D98B9F"/>
+        <rect x="8" y="8" width="16" height="7" fill="#C96F89"/>
+        <rect x="5" y="14" width="22" height="8" fill="#D98B9F"/>
+        <rect x="9" y="20" width="14" height="5" fill="#E8BFC8"/>
+        <rect x="13" y="24" width="6" height="15" fill="#39734B"/>
+        <rect x="5" y="29" width="9" height="5" fill="#39734B"/>
+        <rect x="18" y="32" width="10" height="5" fill="#39734B"/>
+        <rect x="8" y="34" width="6" height="3" fill="#4D8B5A"/>
+        <rect x="19" y="35" width="7" height="3" fill="#4D8B5A"/>
+    </svg>
+
+    <!-- Front tulip -->
+    <svg viewBox="0 0 32 48" class="pixel-tulip tulip-front">
+        <rect x="13" y="2" width="6" height="6" fill="#E8BFC8"/>
+        <rect x="8" y="7" width="16" height="8" fill="#D98B9F"/>
+        <rect x="4" y="13" width="24" height="9" fill="#C98F9F"/>
+        <rect x="9" y="20" width="14" height="6" fill="#E8BFC8"/>
+        <rect x="13" y="25" width="6" height="15" fill="#39734B"/>
+        <rect x="5" y="29" width="10" height="5" fill="#39734B"/>
+        <rect x="18" y="32" width="10" height="5" fill="#39734B"/>
+        <rect x="7" y="33" width="7" height="3" fill="#4D8B5A"/>
+        <rect x="19" y="35" width="7" height="3" fill="#4D8B5A"/>
+    </svg>
+
+</div>
+
+<div class="message-oranges" aria-hidden="true">
+
+    <!-- Orange 1 -->
+    <svg viewBox="0 0 40 40" class="pixel-orange">
+        <rect x="18" y="2" width="5" height="5" fill="#805866"/>
+        <rect x="23" y="3" width="8" height="4" fill="#39734B"/>
+        <rect x="26" y="0" width="5" height="4" fill="#4D8B5A"/>
+
+        <rect x="10" y="7" width="20" height="4" fill="#F5AC4F"/>
+        <rect x="6" y="11" width="28" height="19" fill="#E78B32"/>
+        <rect x="10" y="30" width="20" height="4" fill="#D97828"/>
+        <rect x="3" y="16" width="4" height="11" fill="#E78B32"/>
+        <rect x="33" y="16" width="4" height="11" fill="#E78B32"/>
+
+        <rect x="10" y="13" width="5" height="5" fill="#FFD18A"/>
+        <rect x="15" y="10" width="5" height="3" fill="#FFD18A"/>
+        <rect x="25" y="21" width="5" height="5" fill="#C96A27"/>
+        <rect x="14" y="27" width="8" height="3" fill="#C96A27"/>
+    </svg>
+
+    <!-- Orange 2 -->
+    <svg viewBox="0 0 40 40" class="pixel-orange orange-second">
+        <rect x="18" y="2" width="5" height="5" fill="#805866"/>
+        <rect x="23" y="3" width="8" height="4" fill="#39734B"/>
+        <rect x="26" y="0" width="5" height="4" fill="#4D8B5A"/>
+
+        <rect x="10" y="7" width="20" height="4" fill="#F5AC4F"/>
+        <rect x="6" y="11" width="28" height="19" fill="#E78B32"/>
+        <rect x="10" y="30" width="20" height="4" fill="#D97828"/>
+        <rect x="3" y="16" width="4" height="11" fill="#E78B32"/>
+        <rect x="33" y="16" width="4" height="11" fill="#E78B32"/>
+
+        <rect x="10" y="13" width="5" height="5" fill="#FFD18A"/>
+        <rect x="15" y="10" width="5" height="3" fill="#FFD18A"/>
+        <rect x="25" y="21" width="5" height="5" fill="#C96A27"/>
+        <rect x="14" y="27" width="8" height="3" fill="#C96A27"/>
+    </svg>
+
+</div>
+
+        <h2 id="message-title">A Little Tulip</h2>
+
+        <p id="message-description">
+            Some things are beautiful because they're a little different.
+        </p>
+
+        <button id="close-message">Close</button>
+    </div>
+  <!-- FINAL LETTER PAGE -->
+<section id="letter-page" class="hidden">
+
+    <h1>A Letter For You</h1>
+    <p class="letter-subtitle">
+        Something I wanted you to read.
+    </p>
+
+    <div class="envelope-stage" id="envelope-stage">
+
+        <!-- Letter paper -->
+        <div class="letter-paper" id="letter-paper">
+
+            <div class="letter-content">
+                <h2>Dear Diane,</h2>
+
+                <p>
+                    Merry Christmas!
+                </p>
+
+                <p>
+                    Heyy, Merry Christmas! I hope this letter finds you well, 
+                </p>
+
+                <p>
+                    Honestly, ever since that day on december, binago mo na ikot ng mundo ko, i apologize for always declining to your invitations, i really wanted to to go and if i could, i definitely would've. Please dont think of that as my disinterest towards you.
+                    Keep being you, dont ever lose your fire and i wish the very best for you. 
+                </p>
+                <p> PS: Sorry late na, i genuinely fell asleep T.T Merry Christmas!</p>
+
+                <p class="letter-signature">
+                    With love,<br>
+                    Jose
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Envelope -->
+        <button id="open-envelope" class="envelope"
+            aria-label="Open your letter">
+
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+
+            <div class="envelope-seal">♥</div>
+
+        </button>
+
+    </div>
+
+    <p id="envelope-instruction">
+        Tap the envelope to open your letter.
+    </p>
+<button id="back-to-constellation">
+    Back to the Stars ✦
+</button>
+</section>
+<audio
+    id="background-music"
+    src="background-music.mp3"
+    preload="auto"
+    loop>
+</audio>
+
+<script src="script.js"></script>
+  
+</body>
+</html>
